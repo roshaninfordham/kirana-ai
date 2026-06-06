@@ -1,0 +1,15 @@
+node_modules
+dist
+.tools
+.playwright-cli
+.playwright-mcp
+output
+*.tsbuildinfo
+.kirana-demo.pid
+.kirana-demo.log
+.DS_Store
+.env
+.env.local
+.env.*.local
+supabase/.branches
+supabase/.temp
