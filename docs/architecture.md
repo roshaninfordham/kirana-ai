@@ -62,31 +62,31 @@ sequenceDiagram
 
 ```mermaid
 flowchart TD
-  A[iPhone Safari / iOS-style PWA] --> B{Access path}
-  B -->|Local dev| C[Vite dev server]
-  B -->|Phone demo| D[Public HTTPS tunnel]
-  D --> E[Node static + API server]
-  C --> F[React app]
+  A["iPhone Safari / iOS-style PWA"] --> B{"Access path"}
+  B -->|Local dev| C["Vite dev server"]
+  B -->|Phone demo| D["Public HTTPS tunnel"]
+  D --> E["Node static + API server"]
+  C --> F["React app"]
   E --> F
-  E --> G[/api/agent/run]
-  E --> H[/api/agent/stream]
-  E --> I[/api/voice/transcribe]
-  G --> J[Agent Orchestrator]
+  E --> G["/api/agent/run"]
+  E --> H["/api/agent/stream"]
+  E --> I["/api/voice/transcribe"]
+  G --> J["Agent Orchestrator"]
   H --> J
-  I --> K[ElevenLabs Scribe STT]
-  J --> L[Intent Router]
-  J --> M[Firecrawl Research Agent]
-  J --> N[Requirement Builder]
-  J --> O[Kroger Matcher Swarm]
-  J --> P[Cart Manager]
-  J --> Q[Voice Narrator]
-  J --> R[Observability Skill]
-  M --> S[Firecrawl /v2/search]
-  M --> T[Firecrawl /v2/scrape JSON]
-  O --> U[Kroger Locations API]
-  O --> V[Kroger Products API]
-  P --> W[Kroger Cart API after OAuth + approval]
-  P --> X[Local demo cart fallback]
+  I --> K["ElevenLabs Scribe STT"]
+  J --> L["Intent Router"]
+  J --> M["Firecrawl Research Agent"]
+  J --> N["Requirement Builder"]
+  J --> O["Kroger Matcher Swarm"]
+  J --> P["Cart Manager"]
+  J --> Q["Voice Narrator"]
+  J --> R["Observability Skill"]
+  M --> S["Firecrawl /v2/search"]
+  M --> T["Firecrawl /v2/scrape JSON"]
+  O --> U["Kroger Locations API"]
+  O --> V["Kroger Products API"]
+  P --> W["Kroger Cart API after OAuth + approval"]
+  P --> X["Local demo cart fallback"]
 ```
 
 ## Agent Swarm
@@ -136,20 +136,14 @@ flowchart TD
 "Real-time" means the user never sees a dead screen. Agent events should appear every 1-2 seconds during demo mode, even if external tools take longer.
 
 ```mermaid
-gantt
-  title Visible Agent Timing
-  dateFormat X
-  axisFormat %Ls
-  section Voice
-  Record command: 0, 1
-  Transcribe: 1, 1
-  section Agent Stream
-  Intent Router: 2, 1
-  Firecrawl Research: 3, 2
-  Requirement Builder: 5, 1
-  Kroger Matcher Swarm: 6, 2
-  Cart Manager: 8, 1
-  Narration: 9, 1
+flowchart LR
+  A["0s: record command"] --> B["1s: transcribe"]
+  B --> C["2s: intent router"]
+  C --> D["3s: Firecrawl research"]
+  D --> E["5s: requirement builder"]
+  E --> F["6s: Kroger matcher swarm"]
+  F --> G["8s: cart manager"]
+  G --> H["9s: narration"]
 ```
 
 Implementation rules:
@@ -330,17 +324,17 @@ stateDiagram-v2
 
 ```mermaid
 flowchart TD
-  Dev[Developer Mac] --> Build[make online]
-  Build --> Dist[Vite dist]
-  Build --> Server[Node static + API server]
-  Server --> Health[/api/health]
-  Server --> Agent[/api/agent/stream]
-  Server --> Voice[/api/voice/transcribe]
-  Server --> Tunnel{Tunnel provider}
-  Tunnel -->|localhost.run| Public1[https://*.lhr.life]
-  Tunnel -->|cloudflared| Public2[https://*.trycloudflare.com]
-  Tunnel -->|localtunnel| Public3[https://*.loca.lt]
-  Public1 --> Phone[iPhone Safari]
+  Dev["Developer Mac"] --> Build["make online"]
+  Build --> Dist["Vite dist"]
+  Build --> Server["Node static + API server"]
+  Server --> Health["/api/health"]
+  Server --> Agent["/api/agent/stream"]
+  Server --> Voice["/api/voice/transcribe"]
+  Server --> Tunnel{"Tunnel provider"}
+  Tunnel -->|localhost.run| Public1["https://*.lhr.life"]
+  Tunnel -->|cloudflared| Public2["https://*.trycloudflare.com"]
+  Tunnel -->|localtunnel| Public3["https://*.loca.lt"]
+  Public1 --> Phone["iPhone Safari"]
   Public2 --> Phone
   Public3 --> Phone
 ```

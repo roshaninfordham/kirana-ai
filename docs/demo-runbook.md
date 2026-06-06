@@ -24,12 +24,12 @@ The terminal should show:
 
 ```mermaid
 flowchart LR
-  A[make online] --> B[Build app]
-  B --> C[Start API/static server]
-  C --> D[Start HTTPS tunnel]
-  D --> E[Verify public app]
-  E --> F[Verify /api/health]
-  F --> G[Open iPhone URL]
+  A["make online"] --> B["Build app"]
+  B --> C["Start API/static server"]
+  C --> D["Start HTTPS tunnel"]
+  D --> E["Verify public app"]
+  E --> F["Verify /api/health"]
+  F --> G["Open iPhone URL"]
 ```
 
 ## Primary Demo

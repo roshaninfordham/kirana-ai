@@ -128,15 +128,15 @@ Mujhe sardi hai. Mere liye dawa aur cough drops la do.
 
 ```mermaid
 flowchart TD
-  Phone[iPhone Safari / iOS-style PWA] --> Tunnel[Public HTTPS tunnel]
-  Tunnel --> Local[Local Node demo server]
-  Local --> Static[Built Vite app]
-  Local --> API[/api routes]
-  API --> Voice[ElevenLabs STT]
-  API --> LLM[NVIDIA NIM LLM]
-  API --> Firecrawl[Firecrawl Search]
-  API --> Kroger[Kroger Products API]
-  API --> Cart[Local or OAuth-backed cart]
+  Phone["iPhone Safari / iOS-style PWA"] --> Tunnel["Public HTTPS tunnel"]
+  Tunnel --> Local["Local Node demo server"]
+  Local --> Static["Built Vite app"]
+  Local --> API["/api routes"]
+  API --> Voice["ElevenLabs STT"]
+  API --> LLM["NVIDIA NIM LLM"]
+  API --> Firecrawl["Firecrawl Search"]
+  API --> Kroger["Kroger Products API"]
+  API --> Cart["Local or OAuth-backed cart"]
 ```
 
 The frontend never receives provider secrets. `.env.local` is loaded only by the local API server and is ignored by git.
