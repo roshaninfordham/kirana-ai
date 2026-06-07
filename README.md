@@ -1,4 +1,5 @@
 # Kirana AI
+<iframe src="https://drive.google.com/file/d/1joDHE880X9xvGMJ0rUxmAOOW4DHIy39o/view?usp=sharing" width="640" height="480" allow="autoplay" frameborder="0" allowfullscreen></iframe>
 
 Kirana AI is a voice-first, agentic shopping assistant for the Firecrawl hackathon. A user speaks a real-world goal, such as "I want to make butter chicken tonight for four people" or "I have a cold, can you get some medicines for me," and Kirana AI turns that intent into a Kroger-ready review cart.
 
