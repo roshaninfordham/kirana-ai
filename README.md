@@ -1,9 +1,43 @@
 # Kirana AI
 
+Kirana AI is a voice-first, agentic shopping assistant that turns real-world intent into a Kroger-ready review cart. A user speaks a goal like "I want to make butter chicken tonight for four people" or "I need sunscreen for oily skin under $50 for Miami," and Kirana AI researches the requirements, matches products, prepares a cart, and keeps checkout behind explicit user approval.
 
-Kirana AI is a voice-first, agentic shopping assistant for the Firecrawl hackathon. A user speaks a real-world goal, such as "I want to make butter chicken tonight for four people" or "I have a cold, can you get some medicines for me," and Kirana AI turns that intent into a Kroger-ready review cart.
+Built for the Firecrawl hackathon, the product is intentionally simple on the surface: profile, mic, visible agent progress, and cart review. Under the hood, it uses an orchestrated workflow to parse intent, research requirements with Firecrawl, match products with Kroger, and keep the user informed with voice captions.
 
-The product is intentionally simple on the surface: profile, mic, visible agent progress, and cart review. Under the hood, it uses an orchestrated agent workflow: parse intent, research requirements with Firecrawl, match products with Kroger, and keep the user informed with voice captions.
+## Product Demo
+
+| Voice-first command | Agent workflow | Source-grounded requirements |
+| --- | --- | --- |
+| ![Kirana AI home screen with voice command input](docs/assets/screenshots/01-home-voice-command.png) | ![Kirana AI agent swarm progress screen](docs/assets/screenshots/02-agent-swarm-progress.png) | ![Firecrawl sources and normalized requirements screen](docs/assets/screenshots/03-firecrawl-requirements.png) |
+
+| Generated review cart | Conversational cart revision | Approved checkout review |
+| --- | --- | --- |
+| ![Butter chicken Kroger-ready cart](docs/assets/screenshots/04-butter-chicken-cart.png) | ![Butter chicken cart revised for extra guests](docs/assets/screenshots/05-cart-revision.png) | ![Approved demo cart ready for checkout review](docs/assets/screenshots/06-approved-review-cart.png) |
+
+| Multi-intent capability |
+| --- |
+| ![Miami sunscreen cart with budgeted personal-care recommendations](docs/assets/screenshots/07-sunscreen-cart.png) |
+
+## Why It Matters
+
+Most grocery apps make users think in search terms, SKUs, package sizes, substitutions, and store availability. Kirana AI lets users think in goals:
+
+- "Make butter chicken tonight."
+- "Two friends are coming. Update the cart."
+- "I need sunscreen for oily skin under $50 for Miami."
+- "I have a cold. Get me useful medicines and supplies."
+
+Kirana AI bridges that gap with a visible, auditable agent flow: intent routing, Firecrawl research, requirement normalization, Kroger product matching, review cart creation, and voice narration.
+
+## What It Shows
+
+- **Voice-first UX:** mic input, captions, text fallback, and multilingual demo prompts.
+- **Agent transparency:** each specialist step is visible instead of hidden behind a spinner.
+- **Grounded shopping logic:** Firecrawl sources are converted into concrete product constraints.
+- **Kroger-ready carting:** items are grouped by category with quantities, pricing, confidence, match reasons, and substitutions.
+- **Natural cart edits:** users can revise the cart conversationally before checkout review.
+- **Responsible commerce boundary:** the app says "ready for checkout review" and does not claim an order was placed.
+- **Real integration path:** local demo fallback today, plus server-side routes for Firecrawl, Kroger, ElevenLabs, NVIDIA NIM, Supabase, and observability hooks.
 
 ## Problem
 
@@ -29,18 +63,9 @@ Kirana AI is an intent-to-cart system:
 
 The app never claims an order has been placed. Until full Kroger customer OAuth and checkout are available, Kirana AI says "ready for checkout review."
 
-```mermaid
-flowchart LR
-  A[User goal] --> B[Intent Router]
-  B --> C[Firecrawl Research]
-  C --> D[Requirement Builder]
-  D --> E[Kroger Product Matching]
-  E --> F[Cart Review]
-  F --> G{User approves?}
-  G -->|Yes + OAuth| H[Send to Kroger cart]
-  G -->|No OAuth or demo| I[Ready for checkout review]
-  G -->|Needs change| B
-```
+**Intent-to-cart flow:** User goal -> Intent Router -> Firecrawl Research -> Requirement Builder -> Kroger Product Matching -> Cart Review -> User approval.
+
+After approval, the app can hand off to a Kroger cart when OAuth checkout is enabled. In demo mode, it stops at a clearly labeled checkout review state. If the user asks for a change, the flow loops back through the agent workflow and updates the cart before approval.
 
 ## MVP Features
 
@@ -127,18 +152,9 @@ Mujhe sardi hai. Mere liye dawa aur cough drops la do.
 
 ## Runtime Architecture
 
-```mermaid
-flowchart TD
-  Phone["iPhone Safari / iOS-style PWA"] --> Tunnel["Public HTTPS tunnel"]
-  Tunnel --> Local["Local Node demo server"]
-  Local --> Static["Built Vite app"]
-  Local --> API["/api routes"]
-  API --> Voice["ElevenLabs STT"]
-  API --> LLM["NVIDIA NIM LLM"]
-  API --> Firecrawl["Firecrawl Search"]
-  API --> Kroger["Kroger Products API"]
-  API --> Cart["Local or OAuth-backed cart"]
-```
+**Runtime path:** iPhone Safari or the desktop browser loads the Vite app through the local demo server or public HTTPS tunnel. The local server serves the built frontend and keeps `/api/*` provider calls server-side.
+
+**Provider layer:** `/api/*` can connect to ElevenLabs for speech, NVIDIA NIM for LLM reasoning, Firecrawl for web search and scraping, Kroger for products and cart APIs, and Supabase for cart persistence when enabled.
 
 The frontend never receives provider secrets. `.env.local` is loaded only by the local API server and is ignored by git.
 
